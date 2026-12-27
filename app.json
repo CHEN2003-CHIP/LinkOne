@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "小满",
+    "slug": "xiaoman-pocket",
+    "scheme": "xiaoman",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF8EF",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.xiaoman.pocket",
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "小满用本地通知提醒你临期食物和按时喝水"
+      }
+    },
+    "android": {
+      "package": "com.xiaoman.pocket",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFA582",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "小满 · 口袋生活管家",
+      "shortName": "小满",
+      "themeColor": "#FFF8EF",
+      "backgroundColor": "#FFF8EF"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "允许小满使用相机扫描零食包装上的条形码",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF8EF",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 190,
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
