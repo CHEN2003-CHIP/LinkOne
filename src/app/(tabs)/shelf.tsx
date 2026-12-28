@@ -114,9 +114,9 @@ export default function ShelfScreen() {
     <Screen>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <View style={{ flex: 1 }}><Text style={styles.eyebrow}>PANTRY · 满满的小仓库</Text><Text style={styles.title}>我的零食柜</Text><Text style={styles.subtitle}>库存 {activeSorted.length} 样 · {activeSorted.filter((item) => ['expired', 'expiring'].includes(inventoryStatus(item, today))).length} 样需留意</Text></View>
+          <View style={{ flex: 1 }}><Text style={styles.eyebrow}>PANTRY · 妥妥的小仓库</Text><Text style={styles.title}>我的货架</Text><Text style={styles.subtitle}>库存 {activeSorted.length} 样 · {activeSorted.filter((item) => ['expired', 'expiring'].includes(inventoryStatus(item, today))).length} 样需留意</Text></View>
           <View style={styles.headerActions}>
-            <IconButton name="barcode-outline" label="扫码入库" onPress={() => setScannerOpen(true)} backgroundColor={colors.butterSoft} color={colors.warning} size={22} />
+            <IconButton name="barcode-outline" label="扫码入库" onPress={() => setScannerOpen(true)} backgroundColor={colors.butterSoft} color={colors.ink} size={22} />
             <PrimaryButton label="入库" icon="add" small onPress={openAdd} />
           </View>
         </View>
@@ -128,7 +128,7 @@ export default function ShelfScreen() {
 
         {mode === 'shelf' ? (
           activeSorted.length === 0 ? (
-            <Card style={{ marginTop: spacing.x2 }}><EmptyState icon="basket-outline" title="货架还空空的" description="把刚买回来的零食、牛奶或水果放上来，满满会替你记住保质期。" actionLabel="添加第一样" onAction={openAdd} /></Card>
+            <Card style={{ marginTop: spacing.x2 }}><EmptyState icon="basket-outline" title="货架还空空的" description="把刚买回来的零食、牛奶或水果放上来，妥妥会替你记住保质期。" actionLabel="添加第一样" onAction={openAdd} /></Card>
           ) : (
             <ShelfCabinets items={activeSorted} today={today} onPressItem={(item) => setSelectedId(item.id)} onAdd={openAdd} />
           )
@@ -187,8 +187,8 @@ function ShelfCabinets({ items, today, onPressItem, onAdd }: { items: InventoryI
   return (
     <>
       {cabinets.map((cabinetRows, cabinetIndex) => (
-        <LinearGradient key={cabinetIndex} colors={['#FFF3E4', '#FFE8D6']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.cabinet, shadow.card]}>
-          <View style={styles.cabinetTop}><View style={styles.cabinetLabel}><Ionicons name="sparkles" size={13} color={colors.peachDeep} /><Text style={styles.cabinetLabelText}>{cabinetIndex === 0 ? '满满的小食光' : '囤货第二格'}</Text></View><View style={styles.cabinetDots}><View style={[styles.cabinetDot, { backgroundColor: colors.peach }]} /><View style={[styles.cabinetDot, { backgroundColor: colors.butter }]} /><View style={[styles.cabinetDot, { backgroundColor: colors.mint }]} /></View></View>
+        <LinearGradient key={cabinetIndex} colors={['#FBFAFF', '#F1EFFF']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.cabinet, shadow.card]}>
+          <View style={styles.cabinetTop}><View style={styles.cabinetLabel}><Ionicons name="sparkles" size={13} color={colors.peachDeep} /><Text style={styles.cabinetLabelText}>{cabinetIndex === 0 ? '妥妥的小食光' : '囤货第二格'}</Text></View><View style={styles.cabinetDots}><View style={[styles.cabinetDot, { backgroundColor: colors.peach }]} /><View style={[styles.cabinetDot, { backgroundColor: colors.butter }]} /><View style={[styles.cabinetDot, { backgroundColor: colors.mint }]} /></View></View>
           {cabinetRows.map((row, rowIndex) => (
             <View key={rowIndex}>
               <View style={styles.shelfRow}>
@@ -201,7 +201,7 @@ function ShelfCabinets({ items, today, onPressItem, onAdd }: { items: InventoryI
                 })}
               </View>
               <View style={styles.plankWrap}>
-                <LinearGradient colors={['#F4CFAD', '#E6B58B', '#D89B6D']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.plank, shadow.soft]} />
+                <LinearGradient colors={['#3A3A43', '#222229', '#111115']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.plank, shadow.soft]} />
                 <View style={styles.brackets}><View style={styles.bracket} /><View style={styles.bracket} /></View>
               </View>
             </View>
@@ -300,10 +300,10 @@ const styles = StyleSheet.create({
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: spacing.x4 },
   sortHint: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   sortText: { fontFamily: fonts.medium, fontSize: 11, color: colors.muted },
-  cabinet: { borderRadius: 32, paddingHorizontal: 10, paddingTop: 15, paddingBottom: 8, marginBottom: spacing.x4, overflow: 'hidden' },
+  cabinet: { borderRadius: 32, paddingHorizontal: 10, paddingTop: 15, paddingBottom: 8, marginBottom: spacing.x4, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(23,23,28,0.08)' },
   cabinetTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8, marginBottom: 3 },
   cabinetLabel: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  cabinetLabelText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 12, color: colors.peachDeep },
+  cabinetLabelText: { fontFamily: fonts.bold, fontWeight: '800', fontSize: 12, color: colors.ink },
   cabinetDots: { flexDirection: 'row', gap: 4 },
   cabinetDot: { width: 6, height: 6, borderRadius: 3 },
   shelfRow: { flexDirection: 'row', alignItems: 'flex-end', minHeight: 139, paddingHorizontal: 0 },
@@ -311,18 +311,18 @@ const styles = StyleSheet.create({
   productTile: { alignItems: 'center', paddingBottom: 5 },
   tilePressed: { opacity: 0.82, transform: [{ scale: 0.965 }] },
   stickerWrap: { width: 76, height: 75, alignItems: 'center', justifyContent: 'center', position: 'relative' },
-  stickerBlob: { width: 70, height: 69, borderRadius: 25, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-3deg' }] },
+  stickerBlob: { width: 70, height: 69, borderRadius: 25, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-3deg' }], borderWidth: 1.5, borderColor: 'rgba(23,23,28,0.1)' },
   statusBadge: { position: 'absolute', top: -2, right: -8, minHeight: 19, paddingHorizontal: 5, borderRadius: 8, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', gap: 3 },
   statusDot: { width: 5, height: 5, borderRadius: 3 },
   statusBadgeText: { fontFamily: fonts.bold, fontWeight: '800', fontSize: 8.5 },
-  productName: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 12.5, lineHeight: 17, color: colors.ink, textAlign: 'center', marginTop: 1, maxWidth: '100%' },
+  productName: { fontFamily: fonts.bold, fontWeight: '800', fontSize: 12.5, lineHeight: 17, color: colors.ink, textAlign: 'center', marginTop: 1, maxWidth: '100%' },
   productQty: { fontFamily: fonts.medium, fontWeight: '600', fontSize: 10.5, color: colors.muted, marginTop: 1 },
-  addSlot: { height: 105, marginTop: 15, borderRadius: 22, borderWidth: 1.5, borderStyle: 'dashed', borderColor: '#F0BEA2', backgroundColor: 'rgba(255,255,255,0.35)', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  addSlot: { height: 105, marginTop: 15, borderRadius: 22, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.peach, backgroundColor: 'rgba(255,240,230,0.68)', alignItems: 'center', justifyContent: 'center', gap: 4 },
   addSlotText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 10.5, color: colors.peachDeep },
   plankWrap: { marginTop: 1, marginHorizontal: -4 },
-  plank: { height: 15, borderRadius: 8, borderTopWidth: 2, borderTopColor: 'rgba(255,255,255,0.38)' },
+  plank: { height: 15, borderRadius: 8, borderTopWidth: 2, borderTopColor: 'rgba(255,255,255,0.16)' },
   brackets: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 25 },
-  bracket: { width: 11, height: 10, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: colors.woodDark, opacity: 0.82 },
+  bracket: { width: 11, height: 10, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: colors.ink, opacity: 0.92 },
   shelfRowSpacer: { height: 17 },
   shelfLegend: { flexDirection: 'row', justifyContent: 'center', gap: 17, marginTop: 2 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
@@ -365,4 +365,8 @@ const styles = StyleSheet.create({
   detailSecondary: { flex: 1, minHeight: 46, borderRadius: radius.pill, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   detailSecondaryText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 13, color: colors.ink },
 });
+
+
+
+
 

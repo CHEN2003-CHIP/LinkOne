@@ -1,4 +1,4 @@
-# 小满 · 口袋生活管家
+# 妥妥 TOMO · 口袋生活管家
 
 > 把零食库存、手动记账与喝水习惯，装进一个温柔又可爱的离线口袋。
 
@@ -7,9 +7,10 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-FF8A65?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/License-MIT-FFD36E)](#license)
 
-**小满**是一款离线优先的 iOS / Android 应用：用原创卡通食物贴纸组成真实货架来管理零食与保质期；只用手动录入，却能画出漂亮的支出曲线和分类环图；再以一只会回应的小水杯陪伴每日喝水与达标庆祝。
+**妥妥**是一款离线优先的 iOS / Android 应用：用饱和色块、粗字重、胶囊控件与原创形状角色组成的治愈系生活 App：橙色软方块妥妥陪你管理零食保质期、手动记账与喝水。界面采用粉紫画布、扁平矢量插画和克制的苹果式留白。
 
-- **Android 安装包**：[GitHub Releases](https://github.com/CHEN2003-CHIP/LinkOne/releases/latest)（`xiaoman-android-v1.0.0-arm64.apk`，38.49 MB，Android 7.0+ arm64-v8a）`n- **Web 离线预览包**：同一 Releases 页的 `xiaoman-web-v1.0.0.zip`（2.55 MB）
+- **Android 安装包**：[GitHub Releases](https://github.com/CHEN2003-CHIP/LinkOne/releases/latest)（`tomo-android-v1.1.0-arm64.apk`，53.56 MB，Android 7.0+ arm64-v8a）
+- **Web 离线预览包**：同一 Releases 页的 `tomo-web-v1.1.0.zip`（2.55 MB）
 - **产品需求文档**：[docs/PRD.md](docs/PRD.md)
 - **设计提示词研究**：[docs/DESIGN_RESEARCH.md](docs/DESIGN_RESEARCH.md)
 - **仓库**：[CHEN2003-CHIP/LinkOne](https://github.com/CHEN2003-CHIP/LinkOne)
@@ -26,7 +27,7 @@
 
 ### 零食与食物库存
 
-- 两层暖色木质货架，按到期紧急程度展示原创食物贴纸；不止传统零食，还覆盖牛奶、酸奶、面包、水果、鸡蛋、速食、坚果、饮料等 10 类食物。
+- 两层粉紫画布上的深色展示货架，按到期紧急程度展示原创扁平矢量食物插画；不止传统零食，还覆盖牛奶、酸奶、面包、水果、鸡蛋、速食、坚果、饮料等 10 类食物。
 - 内置 24 个自绘矢量图标、16 个常吃快捷预设；支持名称、图标、分类、数量、单位、购买日、到期日、存放位置、价格与备注。
 - 新鲜 / 快到期 / 已过期 / 已吃完四种状态；货架和清单两种视图，支持搜索、状态筛选与类别筛选。
 - 商品详情可快捷「吃掉 1 份」、编辑、删除、归零后归档，也可把吃完的食物重新放回货架。
@@ -42,7 +43,7 @@
 
 ### 喝水记录与提醒
 
-- 会随进度长高的透明小水杯，带表情与气泡；大数字显示已喝 / 目标 / 百分比。
+- Skia 实时水面 + 加速度计：倾斜或轻晃手机，杯中水面会产生惯性、波浪与坡度；达到目标时叠加 Lottie 彩纸动效。
 - 快捷 200 / 300 / 500 ml 与 1–2000 ml 自定义记录；可撤销最近一杯或删除任意记录。
 - 最近 7 天达标柱图、连续达标天数；今天尚未结束不会提前打断连续记录。
 - 达标时出现庆祝吉祥物与动画反馈。
@@ -61,7 +62,8 @@
 - **AsyncStorage**：带 schema 版本的本地持久化与损坏数据安全回退。
 - **Expo Camera**：原生条码扫描；Web 使用交互式预览。
 - **Expo Notifications**：一次性到期日期通知与每日喝水通知；Android 独立通知渠道。
-- **React Native SVG**：原创食物贴纸、吉祥物、趋势曲线与环图。
+- **React Native SVG**：原创扁平食物插画、形状角色、趋势曲线与环图。
+- **React Native Skia + Reanimated 4 + Lottie + Expo Sensors**：倾杯晃动水面、弹簧反馈、共享元件与达标庆祝。
 - **Expo Haptics / Linear Gradient / Splash Screen / System UI**：反馈、视觉与原生启动体验。
 - **Vitest + Playwright Core**：业务纯函数单测与真实浏览器端到端验证。
 
@@ -151,7 +153,8 @@ assets/                 图标与启动图 SVG 源 / PNG 产物
 - `vitest run`：3 个测试文件、21 项纯逻辑测试全部通过。
 - Playwright 端到端：13 组流程通过，0 个页面错误 / 控制台错误；覆盖库存新增、吃完归档、已知 / 未知扫码、账单增改删、饮水快捷 / 自定义 / 撤销 / 删除 / 达标、刷新持久化、设置目标与提醒。
 - `expo export --platform web`：生产构建通过。
-- Android `:app:assembleRelease`：`BUILD SUCCESSFUL`，arm64-v8a 通用 APK 40,364,767 字节；`aapt` 校验包名 `com.xiaoman.pocket`、versionCode 1、versionName 1.0.0、minSdk 24、targetSdk 36；APK Signature Scheme v2 与 zipalign 校验通过。`n- APK SHA-256：`2275B063186F4B6E962045EF301B1F5905D58FAE2C5C5F628B54675ED4B59D94`。
+- Android `:app:assembleRelease`：`BUILD SUCCESSFUL`，arm64-v8a APK 56,162,823 字节；`aapt` 校验应用名「妥妥」、包名 `com.xiaoman.pocket`、versionCode 2、versionName 1.1.0、minSdk 24、targetSdk 36；APK Signature Scheme v2 与 zipalign 校验通过。
+- APK SHA-256：`77774A9471B22CBEDF9003306C2302C103608612153C45E9EA2A34890E704F6E`。
 
 ### 当前边界
 
@@ -167,6 +170,10 @@ assets/                 图标与启动图 SVG 源 / PNG 产物
 ## License
 
 [MIT](LICENSE) © 2026 CHEN2003-CHIP
+
+
+
+
 
 
 

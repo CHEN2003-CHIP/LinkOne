@@ -87,24 +87,24 @@ export const DEFAULT_BARCODE_CATALOG: Record<string, BarcodeProduct> = {
 };
 
 export const EXPENSE_CATEGORIES = [
-  { key: '餐饮', glyph: 'restaurant-outline', color: '#F07C59', soft: '#FFE7DC' },
-  { key: '零食', glyph: 'ice-cream-outline', color: '#E588A3', soft: '#FFE4EC' },
-  { key: '交通', glyph: 'bus-outline', color: '#57A9DB', soft: '#E3F3FF' },
-  { key: '购物', glyph: 'bag-handle-outline', color: '#A28AE0', soft: '#EDE7FF' },
-  { key: '居住', glyph: 'home-outline', color: '#D69C3C', soft: '#FFF0C9' },
-  { key: '娱乐', glyph: 'game-controller-outline', color: '#E26E91', soft: '#FFE3EA' },
-  { key: '医疗', glyph: 'medkit-outline', color: '#5E9C88', soft: '#E0F4EB' },
-  { key: '学习', glyph: 'book-outline', color: '#6C9FD8', soft: '#E5F0FF' },
-  { key: '人情', glyph: 'gift-outline', color: '#D882A0', soft: '#FFE5EF' },
+  { key: '餐饮', glyph: 'restaurant-outline', color: '#FF6F2C', soft: '#FFDCC8' },
+  { key: '零食', glyph: 'ice-cream-outline', color: '#E94E94', soft: '#FFD7E7' },
+  { key: '交通', glyph: 'bus-outline', color: '#168FC7', soft: '#DDF3FF' },
+  { key: '购物', glyph: 'bag-handle-outline', color: '#7663EC', soft: '#E9E5FF' },
+  { key: '居住', glyph: 'home-outline', color: '#D08A12', soft: '#FFF1B9' },
+  { key: '娱乐', glyph: 'game-controller-outline', color: '#E54D8B', soft: '#FFD7E7' },
+  { key: '医疗', glyph: 'medkit-outline', color: '#168E83', soft: '#D7F7EF' },
+  { key: '学习', glyph: 'book-outline', color: '#478FDD', soft: '#DDE9FF' },
+  { key: '人情', glyph: 'gift-outline', color: '#DB6596', soft: '#FFD9EA' },
   { key: '其他', glyph: 'apps-outline', color: '#9A8C82', soft: '#F1ECE7' },
 ] as const;
 
 export const INCOME_CATEGORIES = [
-  { key: '工资', glyph: 'briefcase-outline', color: '#2FA595', soft: '#DDF6F0' },
-  { key: '奖金', glyph: 'trophy-outline', color: '#D69C3C', soft: '#FFF0C9' },
-  { key: '兼职', glyph: 'brush-outline', color: '#9A85DE', soft: '#EDE7FF' },
-  { key: '理财', glyph: 'trending-up-outline', color: '#4C9BD4', soft: '#E3F3FF' },
-  { key: '退款', glyph: 'return-down-back-outline', color: '#E28A63', soft: '#FFE7DC' },
+  { key: '工资', glyph: 'briefcase-outline', color: '#0E9F98', soft: '#DDF6F0' },
+  { key: '奖金', glyph: 'trophy-outline', color: '#D08A12', soft: '#FFF1B9' },
+  { key: '兼职', glyph: 'brush-outline', color: '#9A85DE', soft: '#E9E5FF' },
+  { key: '理财', glyph: 'trending-up-outline', color: '#4C9BD4', soft: '#DDF3FF' },
+  { key: '退款', glyph: 'return-down-back-outline', color: '#E28A63', soft: '#FFDCC8' },
   { key: '其他', glyph: 'ellipsis-horizontal-outline', color: '#9A8C82', soft: '#F1ECE7' },
 ] as const;
 
@@ -122,3 +122,4 @@ export function foodCategoryMeta(key: FoodCategory) {
 export function iconLabel(key: FoodIconKey) {
   return FOOD_ICONS.find((item) => item.key === key)?.label ?? '食物';
 }
+

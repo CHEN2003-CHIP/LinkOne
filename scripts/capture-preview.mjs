@@ -12,7 +12,7 @@ page.on('pageerror', (error) => errors.push('PAGEERROR ' + error.message));
 page.on('console', (message) => { if (message.type() === 'error') errors.push('CONSOLE ' + message.text()); });
 
 await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-await page.getByText('今天的小日子').waitFor({ timeout: 15000 });
+await page.getByText('今天的小事').waitFor({ timeout: 15000 });
 await page.waitForTimeout(1500);
 await page.screenshot({ path: path.join(out, '01-today.png') });
 
@@ -51,7 +51,7 @@ await page.getByRole('button', { name: '关闭', exact: true }).click();
 await page.getByRole('tab', { name: '今日' }).click();
 await page.waitForTimeout(450);
 await page.getByRole('button', { name: '打开设置' }).click();
-await page.getByText('把小满调成你喜欢的样子').waitFor();
+await page.getByText('把妥妥调成你喜欢的样子').waitFor();
 await page.waitForTimeout(650);
 await page.screenshot({ path: path.join(out, '05-settings.png') });
 await page.mouse.wheel(0, 720);
@@ -61,15 +61,16 @@ await page.screenshot({ path: path.join(out, '05b-settings-goals.png') });
 // Achieved state on a clean storage snapshot.
 await page.evaluate(() => window.localStorage.clear());
 await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-await page.getByText('今天的小日子').waitFor();
+await page.getByText('今天的小事').waitFor();
 await page.getByRole('tab', { name: '喝水' }).click();
 await page.waitForTimeout(700);
 await page.getByRole('button', { name: '喝 500 毫升' }).click();
 await page.getByRole('button', { name: '喝 500 毫升' }).click();
-await page.getByText('今日饮水目标达成', { exact: true }).waitFor();
+await page.getByText('今日达标，妥妥为你鼓掌！', { exact: true }).waitFor();
 await page.waitForTimeout(1100);
 await page.screenshot({ path: path.join(out, '08-water-achieved.png') });
 
 console.log(JSON.stringify({ title: await page.title(), screenshots: fs.readdirSync(out).filter((file) => file.endsWith('.png')).length, errors }, null, 2));
 await browser.close();
+
 

@@ -12,13 +12,13 @@ const ok = (name) => { checkpoints.push(name); console.log('PASS ' + name); };
 const clickVisible = async (locator) => { const total = await locator.count(); for (let index = 0; index < total; index += 1) { const item = locator.nth(index); if (await item.isVisible() && !(await item.evaluate((element) => Boolean(element.closest('[inert]'))))) { await item.click(); return; } } throw new Error('No active locator to click'); };
 
 await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-await page.getByText('今天的小日子').waitFor();
+await page.getByText('今天的小事').waitFor();
 await page.getByText('900').first().waitFor();
 ok('home dashboard and seeded hydration');
 
 // ---------- Shelf: add, detail, consume, completed filter ----------
 await page.getByRole('tab', { name: '货架' }).click();
-await page.getByText('我的零食柜').waitFor();
+await page.getByText('我的货架').waitFor();
 assert.ok(await page.getByText('库存 8 样 · 5 样需留意').count() >= 1);
 await page.getByRole('button', { name: '入库', exact: true }).click();
 await page.getByPlaceholder('例如：海盐薯片、鲜牛奶、苹果').fill('测试酸奶');
@@ -56,7 +56,7 @@ await clickVisible(page.getByRole('button', { name: '关闭', exact: true }));
 
 // ---------- Ledger: add, edit, delete ----------
 await page.getByRole('tab', { name: '账本' }).click();
-await page.getByText('小账本').waitFor();
+await page.getByText('钱都去哪儿了？').waitFor();
 await page.getByText('¥5,806.50').waitFor();
 await clickVisible(page.getByRole('button', { name: '记一笔' }));
 await page.getByPlaceholder('0.00').fill('18.80');
@@ -85,7 +85,7 @@ ok('confirmed delete removes bill and restores analytics');
 
 // ---------- Water: quick add, undo, custom add/delete, goal celebration ----------
 await page.getByRole('tab', { name: '喝水' }).click();
-await page.getByText('喝水小站').waitFor();
+await page.getByText('今天，好好喝水。').waitFor();
 await page.getByText('350', { exact: true }).waitFor({ state: 'detached' }).catch(() => {});
 assert.equal(await page.getByText('900', { exact: true }).count() > 0, true);
 await page.getByRole('button', { name: '喝 300 毫升' }).click();
@@ -105,21 +105,21 @@ ok('custom water amount can be added and removed');
 await page.getByRole('button', { name: '喝 500 毫升' }).click();
 await page.getByText('1400', { exact: true }).first().waitFor();
 await page.getByRole('button', { name: '喝 500 毫升' }).click();
-await page.getByText('今日饮水目标达成', { exact: true }).waitFor();
+await page.getByText('今日达标，妥妥为你鼓掌！', { exact: true }).waitFor();
 ok('reaching the hydration goal shows celebration');
 
 // Persistence within the same browser storage after navigating home and reloading.
 await page.getByRole('tab', { name: '今日' }).click();
-await page.getByText('今天的小日子').waitFor();
+await page.getByText('今天的小事').waitFor();
 await page.reload({ waitUntil: 'networkidle' });
-await page.getByText('今天的小日子').waitFor();
+await page.getByText('今天的小事').waitFor();
 await page.getByRole('tab', { name: '喝水' }).click();
 await page.getByText('1900', { exact: true }).first().waitFor();
 ok('local persistence survives reload');
 
 // ---------- Settings: target adjustment and reminder preference ----------
 await page.getByRole('button', { name: '喝水目标与提醒设置' }).click();
-await page.getByText('把小满调成你喜欢的样子').waitFor();
+await page.getByText('把妥妥调成你喜欢的样子').waitFor();
 await page.getByRole('button', { name: '目标增加100毫升' }).click();
 await page.waitForTimeout(350);
 assert.ok((await page.locator('body').innerText()).includes('1900 ml'));
@@ -133,6 +133,8 @@ const unexpected = errors.filter((line) => !line.includes('favicon') && !line.in
 console.log(JSON.stringify({ passed: checkpoints.length, errors, unexpected }, null, 2));
 assert.deepEqual(unexpected, []);
 await browser.close();
+
+
 
 
 

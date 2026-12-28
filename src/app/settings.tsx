@@ -38,7 +38,7 @@ export default function SettingsScreen() {
     setAccess(result);
     if (result === 'granted') {
       await syncScheduledReminders({ items, settings });
-      show('系统通知已开启，满满会按时提醒你');
+      show('系统通知已开启，妥妥会按时提醒你');
       setTimeout(() => { void refreshNotificationState(); }, 350);
     } else {
       show('还没有获得通知权限，可以稍后在系统设置中开启', 'warning');
@@ -62,7 +62,7 @@ export default function SettingsScreen() {
       nextAccess = access === 'denied' ? 'denied' : await requestNotificationAccess();
       setAccess(nextAccess);
     }
-    if (nextAccess !== 'granted') { show(access === 'denied' ? '通知权限已关闭，请点上方按钮去系统设置开启' : '需要允许通知，满满才能按时提醒你', 'warning'); return; }
+    if (nextAccess !== 'granted') { show(access === 'denied' ? '通知权限已关闭，请点上方按钮去系统设置开启' : '需要允许通知，妥妥才能按时提醒你', 'warning'); return; }
     updateSettings({ [key]: true });
     show(key === 'expiryReminder' ? '到期提醒已开启，会优先提醒临期食物' : '喝水提醒已开启，会按你的时段轻声提醒');
     setTimeout(() => { void refreshNotificationState(); }, 1000);
@@ -110,12 +110,12 @@ export default function SettingsScreen() {
   return (
     <Screen>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-        <View style={styles.header}><IconButton name="chevron-back" label="返回" onPress={() => router.back()} /> <View style={{ flex: 1 }}><Text style={styles.title}>设置</Text><Text style={styles.subtitle}>把小满调成你喜欢的样子</Text></View><View style={{ width: 44 }} /></View>
+        <View style={styles.header}><IconButton name="chevron-back" label="返回" onPress={() => router.back()} /> <View style={{ flex: 1 }}><Text style={styles.title}>设置</Text><Text style={styles.subtitle}>把妥妥调成你喜欢的样子</Text></View><View style={{ width: 44 }} /></View>
 
-        <LinearGradient colors={['#FFE7D8', '#FFF1E6', '#FFFDF9']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.profile, shadow.soft]}>
+        <LinearGradient colors={['#C9C4FF', '#DDD8FF', '#F1EDFF']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.profile, shadow.soft]}>
           <View style={styles.profileOrb} />
           <View style={styles.profileMascot}><FloatingMascot mood="snack" size={102} /></View>
-          <View style={{ flex: 1 }}><Text style={styles.profileSmall}>怎么称呼你呀</Text><Input value={settings.nickname} onChangeText={(value) => updateSettings({ nickname: value.slice(0, 12) || '小满' })} maxLength={12} style={styles.nameInput} /></View>
+          <View style={{ flex: 1 }}><Text style={styles.profileSmall}>怎么称呼你呀</Text><Input value={settings.nickname} onChangeText={(value) => updateSettings({ nickname: value.slice(0, 12) || '妥妥' })} maxLength={12} style={styles.nameInput} /></View>
         </LinearGradient>
 
         <SectionLabel icon="notifications-outline" title="本机提醒" color={colors.peachDeep} />
@@ -162,7 +162,7 @@ export default function SettingsScreen() {
           <Pressable accessibilityRole="button" onPress={() => setConfirm('clear')} style={({ pressed }) => [styles.dataRow, pressed && { opacity: 0.72 }]}><View style={[styles.rowIcon, { backgroundColor: colors.dangerSoft }]}><Ionicons name="trash-outline" size={19} color={colors.danger} /></View><View style={{ flex: 1 }}><Text style={[styles.rowTitle, { color: colors.danger }]}>清空全部数据</Text><Text style={styles.rowSub}>从空白的货架、账本和水杯重新开始</Text></View><Ionicons name="chevron-forward" size={17} color={colors.lineStrong} /></Pressable>
         </View>
 
-        <View style={styles.brand}><View style={styles.brandIcon}><Ionicons name="leaf" size={17} color={colors.peachDeep} /></View><Text style={styles.brandName}>小满 · 口袋生活管家</Text><Text style={styles.brandVersion}>Version 1.0.0 · Offline first · Made with care</Text></View>
+        <View style={styles.brand}><View style={styles.brandIcon}><Ionicons name="leaf" size={17} color={colors.peachDeep} /></View><Text style={styles.brandName}>妥妥 · 口袋生活管家</Text><Text style={styles.brandVersion}>Version 1.1.0 · Offline first · Made with care</Text></View>
       </ScrollView>
 
       <ConfirmModal visible={confirm !== null} title={confirm === 'clear' ? '清空所有生活记录？' : '恢复示例数据？'} message={confirm === 'clear' ? '库存、账单和饮水记录会被全部删除，且无法恢复；提醒与目标也会回到默认值。' : '当前的库存、账单、饮水记录和设置会被示例内容替换，方便重新体验全部功能。此操作无法撤销。'} confirmLabel={confirm === 'clear' ? '确认清空' : '恢复示例'} cancelLabel="先不操作" danger={confirm === 'clear'} onCancel={() => setConfirm(null)} onConfirm={performConfirmed} />
@@ -232,6 +232,9 @@ const styles = StyleSheet.create({
   brandName: { fontFamily: fonts.bold, fontWeight: '800', fontSize: 13, color: colors.inkSoft },
   brandVersion: { fontFamily: fonts.regular, fontSize: 10, color: colors.muted, marginTop: 4, letterSpacing: 0.3 },
 });
+
+
+
 
 
 

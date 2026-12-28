@@ -84,7 +84,7 @@ export async function syncScheduledReminders(data: Pick<AppData, 'items' | 'sett
             : `还有 ${moment.offsetDays} 天到期`;
         await Notifications.scheduleNotificationAsync({
           content: {
-            title: '⏰ 小满的货架提醒',
+            title: '⏰ 妥妥的货架提醒',
             body: `「${moment.itemName}」${dayCopy}，记得优先吃掉它呀～`,
             sound: 'default',
             data: { route: '/shelf', itemId: moment.itemId, kind: 'expiry' },
@@ -140,4 +140,5 @@ export async function countScheduledReminders() {
     return 0;
   }
 }
+
 

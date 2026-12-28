@@ -93,7 +93,7 @@ function NativeScanner({ visible, onClose, onDetected }: Props) {
           ) : (
             <View style={styles.permissionCard}>
               <View style={styles.permissionArt}><Ionicons name="barcode-outline" size={62} color={colors.peach} /></View>
-              <Text style={styles.permissionTitle}>{permission?.canAskAgain === false ? '相机权限还没有打开' : '让小满看一眼包装条码'}</Text>
+              <Text style={styles.permissionTitle}>{permission?.canAskAgain === false ? '相机权限还没有打开' : '让妥妥看一眼包装条码'}</Text>
               <Text style={styles.permissionText}>相机只用于识别条形码，不会拍照、录像或上传任何画面。</Text>
               {permission?.canAskAgain === false ? (
                 <PrimaryButton label="去系统设置开启" icon="settings-outline" onPress={() => void Linking.openSettings()} style={{ alignSelf: 'stretch', marginTop: 18 }} />
@@ -165,12 +165,12 @@ const styles = StyleSheet.create({
   whiteSub: { fontFamily: fonts.medium, fontSize: 12, color: 'rgba(255,255,255,0.72)', marginTop: 2 },
   cameraStage: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.x5 },
   finder: { width: 282, height: 178, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.04)' },
-  corner: { position: 'absolute', width: 30, height: 30, borderColor: '#FFB392' },
+  corner: { position: 'absolute', width: 30, height: 30, borderColor: '#FF9A57' },
   cornerTL: { left: 0, top: 0, borderLeftWidth: 4, borderTopWidth: 4, borderTopLeftRadius: 12 },
   cornerTR: { right: 0, top: 0, borderRightWidth: 4, borderTopWidth: 4, borderTopRightRadius: 12 },
   cornerBL: { left: 0, bottom: 0, borderLeftWidth: 4, borderBottomWidth: 4, borderBottomLeftRadius: 12 },
   cornerBR: { right: 0, bottom: 0, borderRightWidth: 4, borderBottomWidth: 4, borderBottomRightRadius: 12 },
-  scanLine: { position: 'absolute', top: 16, left: 12, right: 12, height: 3, borderRadius: 2, backgroundColor: '#FF9B78', shadowColor: '#FF9B78', shadowOpacity: 0.9, shadowRadius: 7, shadowOffset: { width: 0, height: 0 } },
+  scanLine: { position: 'absolute', top: 16, left: 12, right: 12, height: 3, borderRadius: 2, backgroundColor: '#FF8A3D', shadowColor: '#FF8A3D', shadowOpacity: 0.9, shadowRadius: 7, shadowOffset: { width: 0, height: 0 } },
   finderBadge: { position: 'absolute', bottom: -46, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(255,255,255,0.92)', paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill },
   finderBadgeText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 12, color: colors.inkSoft },
   permissionCard: { backgroundColor: 'rgba(255,255,255,0.09)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderRadius: 30, padding: 24, alignItems: 'center', width: '100%', maxWidth: 360 },
@@ -201,4 +201,6 @@ const styles = StyleSheet.create({
   webInput: { flex: 1, height: 50, borderRadius: 17, backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.line, paddingHorizontal: 15, color: colors.ink, fontFamily: fonts.medium, fontSize: 15 },
   webFootnote: { fontFamily: fonts.regular, fontSize: 11, lineHeight: 17, color: colors.muted, marginTop: 9 },
 });
+
+
 

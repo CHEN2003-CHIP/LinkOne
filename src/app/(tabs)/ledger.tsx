@@ -92,7 +92,7 @@ export default function LedgerScreen() {
     <Screen>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <View style={{ flex: 1 }}><Text style={styles.eyebrow}>LEDGER · 每一笔都算数</Text><Text style={styles.title}>小账本</Text><Text style={styles.subtitle}>{monthTitle(view.year, view.monthIndex)} · 手动记下，清楚生活</Text></View>
+          <View style={{ flex: 1 }}><Text style={styles.eyebrow}>LEDGER / 十二月账本</Text><Text style={styles.title}>钱都去哪儿了？</Text><Text style={styles.subtitle}>{monthTitle(view.year, view.monthIndex)} · 手动记下，清楚生活</Text></View>
           <PrimaryButton label="记一笔" icon="add" small onPress={() => { setEditing(null); setFormOpen(true); }} />
         </View>
 
@@ -102,7 +102,7 @@ export default function LedgerScreen() {
           <Pressable accessibilityRole="button" accessibilityLabel="下个月" onPress={() => moveMonth(1)} style={[styles.monthArrow, isCurrentMonth && { opacity: 0.3 }]}><Ionicons name="chevron-forward" size={20} color={colors.ink} /></Pressable>
         </View>
 
-        <LinearGradient colors={['#43362F', '#2D241F']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.summaryCard, shadow.card]}>
+        <LinearGradient colors={['#17171C', '#17171C', '#22222A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.summaryCard, shadow.card]}>
           <View style={styles.summaryOrb} /><View style={styles.summaryOrbSmall} />
           <Text style={styles.balanceLabel}>本月结余</Text>
           <Text style={[styles.balance, summary.balance < 0 && { color: '#FFB6A3' }]} numberOfLines={1} adjustsFontSizeToFit>{formatMoney(summary.balance)}</Text>
@@ -115,7 +115,7 @@ export default function LedgerScreen() {
         </LinearGradient>
 
         <View style={[styles.card, shadow.card]}>
-          <View style={styles.cardHeader}><View><Text style={styles.cardTitle}>支出趋势</Text><Text style={styles.cardSub}>点按或滑动曲线，查看每天的支出</Text></View>{selectedDay !== null ? <View style={styles.dayPill}><Text style={styles.dayPillText}>{view.monthIndex + 1}月{selectedDay + 1}日 · {formatMoney(selectedAmount)}</Text></View> : null}</View>
+          <View style={styles.cardHeader}><View><Text style={styles.cardTitle}>支出曲线</Text><Text style={styles.cardSub}>每一笔，都算得妥妥的</Text></View>{selectedDay !== null ? <View style={styles.dayPill}><Text style={styles.dayPillText}>{view.monthIndex + 1}月{selectedDay + 1}日 · {formatMoney(selectedAmount)}</Text></View> : null}</View>
           {summary.expense > 0 ? <TrendChart values={trend} selectedIndex={selectedDay} onSelect={(index) => setSelectedDay(index)} /> : <View style={styles.chartEmpty}><Ionicons name="analytics-outline" size={28} color={colors.lineStrong} /><Text style={styles.chartEmptyText}>记下支出后，这里会长出一条小曲线</Text></View>}
         </View>
 
@@ -186,17 +186,17 @@ export default function LedgerScreen() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: spacing.x5, paddingTop: spacing.x3, paddingBottom: 132 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: spacing.x3 },
-  eyebrow: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 11, color: colors.peachDeep, letterSpacing: 0.7, marginBottom: 2 },
+  eyebrow: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 11, color: '#5954C4', letterSpacing: 0.7, marginBottom: 2 },
   title: { fontFamily: fonts.heavy, fontWeight: '800', fontSize: 28, letterSpacing: -0.7, color: colors.ink },
   subtitle: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, marginTop: 3 },
   monthBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  monthArrow: { width: 42, height: 42, borderRadius: 15, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
+  monthArrow: { width: 42, height: 42, borderRadius: 16, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   monthLabel: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 42, paddingHorizontal: 12 },
   monthText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 15, color: colors.ink },
   backToday: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 10.5, color: colors.peachDeep, backgroundColor: colors.peachSoft, paddingHorizontal: 7, paddingVertical: 3, borderRadius: radius.pill },
-  summaryCard: { borderRadius: 30, padding: 21, marginBottom: spacing.x4, overflow: 'hidden' },
-  summaryOrb: { position: 'absolute', right: -45, top: -50, width: 160, height: 160, borderRadius: 80, backgroundColor: 'rgba(255,138,101,0.12)' },
-  summaryOrbSmall: { position: 'absolute', right: 50, bottom: -55, width: 115, height: 115, borderRadius: 58, backgroundColor: 'rgba(85,199,184,0.08)' },
+  summaryCard: { borderRadius: 32, padding: 21, marginBottom: spacing.x4, overflow: 'hidden' },
+  summaryOrb: { position: 'absolute', right: -12, top: -40, width: 134, height: 134, borderRadius: 67, backgroundColor: '#FF7A2F' },
+  summaryOrbSmall: { position: 'absolute', right: 68, top: 8, width: 76, height: 76, borderRadius: 38, backgroundColor: '#FF62A5', opacity: 0.96 },
   balanceLabel: { fontFamily: fonts.medium, fontWeight: '600', fontSize: 12.5, color: 'rgba(255,255,255,0.62)' },
   balance: { fontFamily: fonts.heavy, fontWeight: '800', fontSize: 34, letterSpacing: -1, color: colors.white, marginTop: 2, fontVariant: ['tabular-nums'] },
   summaryBottom: { flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 17 },
@@ -206,13 +206,13 @@ const styles = StyleSheet.create({
   summaryValue: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 15, color: colors.white, marginTop: 2 },
   summaryDivider: { width: 1, height: 30, backgroundColor: 'rgba(255,255,255,0.13)' },
   comparePill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(255,255,255,0.08)', paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, marginTop: 15 },
-  compareText: { fontFamily: fonts.medium, fontSize: 10.5, color: '#FFD0A9' },
+  compareText: { fontFamily: fonts.medium, fontWeight: '600', fontSize: 10.5, color: '#FFD36B' },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: 16, marginBottom: spacing.x4 },
   cardHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
   cardTitle: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 17, color: colors.ink },
   cardSub: { fontFamily: fonts.regular, fontSize: 11.5, color: colors.muted, marginTop: 2 },
-  dayPill: { backgroundColor: colors.peachMist, paddingHorizontal: 9, paddingVertical: 6, borderRadius: radius.pill },
-  dayPillText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 10.5, color: colors.peachDeep },
+  dayPill: { backgroundColor: colors.lavenderSoft, paddingHorizontal: 9, paddingVertical: 6, borderRadius: radius.pill },
+  dayPillText: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 10.5, color: '#514BC0' },
   chartEmpty: { height: 150, alignItems: 'center', justifyContent: 'center', gap: 8 },
   chartEmptyText: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
   breakdownRow: { flexDirection: 'row', alignItems: 'center', gap: 11, marginTop: 13 },
@@ -248,4 +248,6 @@ const styles = StyleSheet.create({
   billAmount: { fontFamily: fonts.heavy, fontWeight: '800', fontSize: 15.5, color: colors.ink, fontVariant: ['tabular-nums'] },
   rowDivider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginLeft: 54 },
 });
+
+
 

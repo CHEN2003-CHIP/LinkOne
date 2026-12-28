@@ -5,7 +5,7 @@ import { addDays, parseDateKey, toDateKey } from '@/domain/date';
 export const SETTINGS_SCHEMA_VERSION = 1;
 
 export const DEFAULT_SETTINGS: Settings = {
-  nickname: '小满',
+  nickname: '妥妥',
   waterGoal: 1800,
   cupSize: 300,
   weight: 50,
@@ -163,5 +163,6 @@ export function makeEmptyData(): AppData {
 export function makeId(prefix: string) {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
+
 
 

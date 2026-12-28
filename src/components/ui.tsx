@@ -55,10 +55,10 @@ export function PrimaryButton({ label, onPress, icon, tone = 'peach', disabled, 
   label: string; onPress: () => void; icon?: IconName | string; tone?: 'peach' | 'mint' | 'dark' | 'white'; disabled?: boolean; style?: StyleProp<ViewStyle>; small?: boolean;
 }) {
   const palette = {
-    peach: { start: '#FF9A76', end: '#FF7959', text: colors.white },
-    mint: { start: '#68D4C4', end: '#3DB8AA', text: colors.white },
-    dark: { start: '#44372F', end: '#2D241F', text: colors.white },
-    white: { start: '#FFFFFF', end: '#FFF8F0', text: colors.ink },
+    peach: { start: '#FF9A4D', end: '#FF6C24', text: colors.white },
+    mint: { start: '#3ADBCB', end: '#10B6AC', text: colors.white },
+    dark: { start: '#2B2B32', end: '#17171C', text: colors.white },
+    white: { start: '#FFFFFF', end: '#F4F2FF', text: colors.ink },
   }[tone];
   return (
     <Pressable
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.regular, color: colors.ink },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.x4 },
   pressed: { opacity: 0.86, transform: [{ scale: 0.975 }] },
-  iconButton: { width: 44, height: 44, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { width: 44, height: 44, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   buttonWrap: { borderRadius: radius.pill },
   button: { minHeight: 54, borderRadius: radius.pill, paddingHorizontal: spacing.x6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.x2 },
   buttonSmall: { minHeight: 44, paddingHorizontal: spacing.x4 },
@@ -208,16 +208,18 @@ const styles = StyleSheet.create({
   input: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.line, borderRadius: radius.md, minHeight: 52, paddingHorizontal: spacing.x4, color: colors.ink, fontFamily: fonts.medium, fontSize: 16 },
   modalRoot: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
   backdrop: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(45,36,31,0.42)' },
-  sheet: { width: '100%', maxWidth: 520, backgroundColor: colors.bg, borderTopLeftRadius: 32, borderTopRightRadius: 32, overflow: 'hidden' },
+  sheet: { width: '100%', maxWidth: 520, backgroundColor: '#F4F3FF', borderTopLeftRadius: 32, borderTopRightRadius: 32, overflow: 'hidden' },
   sheetHandle: { width: 42, height: 5, borderRadius: 3, backgroundColor: colors.lineStrong, alignSelf: 'center', marginTop: 10 },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.x5, paddingTop: spacing.x3, paddingBottom: spacing.x3 },
   sheetTitle: { ...type.title, fontSize: 22 },
   sheetContent: { paddingHorizontal: spacing.x5, paddingBottom: 130 },
-  sheetFooter: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(255,248,239,0.97)', paddingHorizontal: spacing.x5, paddingTop: spacing.x3, paddingBottom: 18 },
+  sheetFooter: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(244,243,255,0.97)', paddingHorizontal: spacing.x5, paddingTop: spacing.x3, paddingBottom: 18 },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginVertical: spacing.x3 },
   empty: { alignItems: 'center', paddingVertical: 38, paddingHorizontal: spacing.x6 },
   emptyIcon: { width: 72, height: 72, borderRadius: 26, backgroundColor: colors.peachSoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.x4, transform: [{ rotate: '-5deg' }] },
   emptyTitle: { ...type.section, textAlign: 'center' },
   emptyDescription: { ...type.body, color: colors.muted, textAlign: 'center', fontSize: 14, marginTop: spacing.x1 },
 });
+
+
 

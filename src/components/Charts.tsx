@@ -53,14 +53,14 @@ export function TrendChart({ values, selectedIndex, onSelect }: { values: number
       <Svg width={width} height={height} pointerEvents="none">
         <Defs>
           <LinearGradient id="trendArea" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={colors.peach} stopOpacity={0.34} />
-            <Stop offset="1" stopColor={colors.peach} stopOpacity={0.015} />
+            <Stop offset="0" stopColor="#8D7BFF" stopOpacity={0.34} />
+            <Stop offset="1" stopColor="#8D7BFF" stopOpacity={0.015} />
           </LinearGradient>
         </Defs>
         {[0, 0.5, 1].map((fraction) => <Line key={fraction} x1={pad.left} y1={pad.top + plotH * fraction} x2={width - pad.right} y2={pad.top + plotH * fraction} stroke={colors.line} strokeWidth={1} strokeDasharray={fraction === 1 ? undefined : '4 6'} />)}
         <Path d={area} fill="url(#trendArea)" />
-        <Path d={line} fill="none" stroke={colors.peach} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
-        {selected ? <G><Line x1={selected.x} y1={pad.top} x2={selected.x} y2={pad.top + plotH} stroke={colors.peach} strokeOpacity={0.32} strokeWidth={1.4} strokeDasharray="3 4" /><Circle cx={selected.x} cy={selected.y} r={10} fill={colors.peach} opacity={0.18} /><Circle cx={selected.x} cy={selected.y} r={5.3} fill={colors.white} stroke={colors.peach} strokeWidth={3} /></G> : null}
+        <Path d={line} fill="none" stroke="#8D7BFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+        {selected ? <G><Line x1={selected.x} y1={pad.top} x2={selected.x} y2={pad.top + plotH} stroke="#8D7BFF" strokeOpacity={0.32} strokeWidth={1.4} strokeDasharray="3 4" /><Circle cx={selected.x} cy={selected.y} r={10} fill="#8D7BFF" opacity={0.18} /><Circle cx={selected.x} cy={selected.y} r={5.3} fill="#FFD65C" stroke="#17171C" strokeWidth={2.4} /></G> : null}
       </Svg>
       <View pointerEvents="none" style={[styles.labels, { width, paddingLeft: pad.left, paddingRight: pad.right }]}>
         {labelDays.map((day) => <Text key={day} style={[styles.label, { left: Math.max(0, Math.min(width - 36, pad.left + ((day - 1) / Math.max(1, values.length - 1)) * plotW - 16)) }]}>{day}日</Text>)}
@@ -85,7 +85,7 @@ export function DonutChart({ data, total }: { data: { value: number; color: stri
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}>
         <G rotation={-90} origin={`${size / 2}, ${size / 2}`}>
-          <Circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={colors.bgDeep} strokeWidth={stroke} />
+          <Circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#E6E3F7" strokeWidth={stroke} />
           {segments.map((item, index) => (
             <Circle key={index} cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={item.color} strokeWidth={stroke} strokeDasharray={item.dash} strokeDashoffset={-item.offset} strokeLinecap="round" />
           ))}
@@ -104,6 +104,7 @@ const styles = StyleSheet.create({
   donutLabel: { fontFamily: fonts.medium, fontSize: 11, color: colors.muted, marginTop: 1 },
   donutValue: { fontFamily: fonts.heavy, fontWeight: '800', fontSize: 21, color: colors.ink, maxWidth: 92, letterSpacing: -0.5 },
 });
+
 
 
 

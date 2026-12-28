@@ -33,7 +33,7 @@ function FloatingTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
               }}
               style={({ pressed }) => [styles.item, focused && styles.itemActive, pressed && { transform: [{ scale: 0.94 }] }]}
             >
-              <Ionicons name={focused ? meta.active : meta.icon} size={22} color={focused ? colors.peachDeep : colors.muted} />
+              <Ionicons name={focused ? meta.active : meta.icon} size={22} color={focused ? '#FFB24F' : '#8D8DA6'} />
               <Text style={[styles.label, focused && styles.labelActive]}>{meta.label}</Text>
               {focused ? <View style={styles.dot} /> : null}
             </Pressable>
@@ -57,13 +57,14 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   outer: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingHorizontal: 16, zIndex: 20 },
-  bar: { width: '100%', maxWidth: 448, height: 68, borderRadius: 26, backgroundColor: 'rgba(255,253,249,0.98)', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, gap: 4, borderWidth: 1, borderColor: 'rgba(239,228,216,0.8)' },
+  bar: { width: '100%', maxWidth: 448, height: 68, borderRadius: 26, backgroundColor: '#17171C', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, gap: 4, borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
   item: { flex: 1, height: 54, borderRadius: 20, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  itemActive: { backgroundColor: colors.peachMist },
-  label: { fontFamily: fonts.medium, fontSize: 11, color: colors.muted, fontWeight: '600' },
-  labelActive: { color: colors.peachDeep, fontWeight: '800' },
-  dot: { position: 'absolute', bottom: 3, width: 4, height: 4, borderRadius: 2, backgroundColor: colors.peach },
+  itemActive: { backgroundColor: '#2B2B33' },
+  label: { fontFamily: fonts.medium, fontSize: 11, color: '#9A9AB0', fontWeight: '600' },
+  labelActive: { color: colors.white, fontWeight: '800' },
+  dot: { position: 'absolute', bottom: 3, width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFB24F' },
 });
+
 
 
 

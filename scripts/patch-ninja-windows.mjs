@@ -13,6 +13,8 @@ const aliases = [
   ['safeareacontext_autolinked_build/CMakeFiles/react_codegen_safeareacontext.dir/', 'ob/safearea/'],
   ['rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/', 'ob/screens/'],
   ['rnsvg_autolinked_build/CMakeFiles/react_codegen_rnsvg.dir/', 'ob/svg/'],
+  ['rnskia_autolinked_build/CMakeFiles/react_codegen_rnskia.dir/', 'ob/skia/'],
+  ['lottiereactnative_autolinked_build/CMakeFiles/react_codegen_lottiereactnative.dir/', 'ob/lottie/'],
 ];
 let text = fs.readFileSync(file, 'utf8');
 let changed = 0;
@@ -25,3 +27,5 @@ for (const [from, to] of aliases) {
 }
 fs.writeFileSync(file, text);
 console.log(`shortened ${changed} Ninja object paths in ${file}`);
+
+

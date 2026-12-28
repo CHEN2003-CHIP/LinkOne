@@ -1,5 +1,7 @@
 # 设计提示词研究与落地说明
 
+> **v1.1 最终落地更新**：正式 App 已采用 Round 03 的 **妥妥 TOMO** 方向。最终视觉以 `concepts/round3/` 的参考拆解、Logo 规则与动效选型为准；下文保留 Round 01 的设计研究作为迭代记录。最终核心：粉紫画布 `#DDDCFF`、墨黑粗字重 `#17171C`、橙色软方块角色 `#FF7A2F`、粉色 `#FF62A5`、薄荷 `#26CFC1`、奶油黄 `#FFD65C`、紫色曲线 `#8D7BFF`；食物图标改为无拟人表情的扁平矢量，喝水页使用 Skia + Accelerometer + Reanimated + Lottie。
+
 小满的界面不是套用现成模板，而是从两个高质量开源提示词 / 设计规范仓库中提炼规则，再针对「记账 × 零食库存 × 喝水」重新组合。
 
 ## 参考来源
@@ -58,3 +60,4 @@
 - `src/components/SnackIcon.tsx`：24 个可复用食物贴纸组件。
 - `src/components/Mascot.tsx`：吉祥物「满满」的 5 种情绪（hello / snack / drink / celebrate / sleepy）与漂浮包装。
 - `assets/icon-source.svg` 等：由项目 SVG 源文件栅格化生成的应用图标、Android 自适应前景、Android 单色主题图标、启动图与 favicon。
+
